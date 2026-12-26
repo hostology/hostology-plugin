@@ -1,6 +1,6 @@
 {
   "name": "hostology",
-  "description": "Hostology plugins for Claude.",
+  "description": "Hostology venue and event management for Claude.",
   "owner": {
     "name": "Hostology"
   },
@@ -8,7 +8,19 @@
     {
       "name": "hostology",
       "source": "./",
-      "description": "Set up your venue in Hostology with your AI assistant. Connects your Hostology venue and adds the Hostology Onboarding skill, which works through your venue's setup checklist with you: your catalogue, pricing, payment terms and workflows, then each step done in the venue portal."
+      "description": "Venue and event management for hospitality venues. Set up your venue in Hostology by talking to your AI assistant: your spaces and hire fees, bedrooms, food and drink, menus, wedding and event packages, seasonal and weekend pricing, deposits and payment schedules, and enquiry and event workflows. The Hostology Onboarding skill works through your venue's setup checklist with you and points you to the venue portal for the rest.",
+      "category": "productivity",
+      "tags": [
+        "hostology",
+        "venue management",
+        "event management",
+        "hospitality",
+        "weddings",
+        "venue pricing",
+        "menus",
+        "packages",
+        "onboarding"
+      ]
     }
   ]
 }
