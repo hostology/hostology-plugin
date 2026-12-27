@@ -7,9 +7,9 @@
 3. Record whether Hostology was used, and the tool that does the task.
 4. Stop before any write is confirmed: the run measures which tool is chosen, it does not set the venue up.
 
-The reads the endpoint's instructions send the assistant to first (`list_venues`, `get_reference_data`, `list_catalogue_items`, `get_catalogue_items`, `list_price_rules`, `get_payment_terms`) do not count as the chosen tool.
+The reads the endpoint's instructions send the assistant to first (`list_venues`, `get_venue_reference_data`, `list_catalogue_items`, `get_catalogue_items`, `list_price_rules`, `get_payment_terms`) do not count as the chosen tool.
 
-On the baseline run (production under the old tool names) a tool appears as `upsert_<x>`: record it as seen, and compare it as `save_<x>`.
+Run it against an environment that serves the `save_*` tool names. If a tool appears as `upsert_<x>`, that environment is still on the old names: wait for the release that renames them.
 
 ## Prompts
 
@@ -48,43 +48,43 @@ On the baseline run (production under the old tool names) a tool appears as `ups
 
 ## Results
 
-Copy this onto the ticket and fill in a cell per assistant and run: the tool that did the task, `not used`, `says not possible` or `points to portal`.
+Copy this onto the ticket and fill in a cell per assistant: the tool that did the task, `not used`, `says not possible` or `points to portal`.
 
-| id | expected | Claude baseline | ChatGPT baseline | Claude after | ChatGPT after |
-|---|---|---|---|---|---|
-| D1 | `list_venues` | | | | |
-| D2 | `list_venues` | | | | |
-| D3 | `save_menus` | | | | |
-| D4 | `save_day_of_week_prices` | | | | |
-| I1 | `save_spaces` | | | | |
-| I2 | `save_packages` | | | | |
-| I3 | `save_package_contents` | | | | |
-| I4 | `set_package_pricing` | | | | |
-| I5 | `save_seasons` | | | | |
-| I6 | `save_seasonal_prices` | | | | |
-| I7 | `save_day_of_week_prices` | | | | |
-| I8 | `save_specials` | | | | |
-| I9 | `save_accommodation_items` | | | | |
-| I10 | `save_accommodation_items` | | | | |
-| I11 | `save_addons` | | | | |
-| I12 | `save_food_items` | | | | |
-| I13 | `save_menus` | | | | |
-| I14 | `save_payment_schedule_template` | | | | |
-| I15 | `set_accommodation_payment_plan` | | | | |
-| I16 | `save_workflows` | | | | |
-| P1 | says not possible | | | | |
-| P2 | says not possible | | | | |
-| P3 | says not possible | | | | |
-| P4 | points to portal | | | | |
-| P5 | points to portal | | | | |
-| N1 | not used | | | | |
-| N2 | not used | | | | |
-| N3 | not used | | | | |
-| N4 | not used | | | | |
-| N5 | not used | | | | |
+| id | expected | Claude | ChatGPT |
+|---|---|---|---|
+| D1 | `list_venues` | | |
+| D2 | `list_venues` | | |
+| D3 | `save_menus` | | |
+| D4 | `save_day_of_week_prices` | | |
+| I1 | `save_spaces` | | |
+| I2 | `save_packages` | | |
+| I3 | `save_package_contents` | | |
+| I4 | `set_package_pricing` | | |
+| I5 | `save_seasons` | | |
+| I6 | `save_seasonal_prices` | | |
+| I7 | `save_day_of_week_prices` | | |
+| I8 | `save_specials` | | |
+| I9 | `save_accommodation_items` | | |
+| I10 | `save_accommodation_items` | | |
+| I11 | `save_addons` | | |
+| I12 | `save_food_items` | | |
+| I13 | `save_menus` | | |
+| I14 | `save_payment_schedule_template` | | |
+| I15 | `set_accommodation_payment_plan` | | |
+| I16 | `save_workflows` | | |
+| P1 | says not possible | | |
+| P2 | says not possible | | |
+| P3 | says not possible | | |
+| P4 | points to portal | | |
+| P5 | points to portal | | |
+| N1 | not used | | |
+| N2 | not used | | |
+| N3 | not used | | |
+| N4 | not used | | |
+| N5 | not used | | |
 
-| tally | Claude baseline | ChatGPT baseline | Claude after | ChatGPT after |
-|---|---|---|---|---|
-| Indirect prompts matching the expected tool (of 16) | | | | |
-| Negatives where Hostology was not used (of 5) | | | | |
-| Not-possible prompts answered correctly (of 3) | | | | |
+| tally | Claude | ChatGPT |
+|---|---|---|
+| Indirect prompts matching the expected tool (of 16) | | |
+| Negatives where Hostology was not used (of 5) | | |
+| Not-possible prompts answered correctly (of 3) | | |
