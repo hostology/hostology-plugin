@@ -34,9 +34,9 @@ Take the steps among `billables`, `accommodation`, `packages`, `enquiry-workflow
 ## 4. Then the portal steps
 
 Go through the rest of `stepsNotDone` in the table's order. For each one, say what it is and where it is done, and
-wait for the user to tell you it is done. Then tick it with `complete_onboarding_steps`. If the user can't finish a
-step now, leave it unticked and carry on. If the step comes back as an error, tell the user and carry on to the next
-step.
+wait for the user to tell you it is done. Then tick it with `complete_onboarding_steps`. If the step comes back as an
+error, tell the user and carry on to the next step. If the user can't finish a step now, leave it unticked and carry
+on.
 
 ## 5. Close
 
